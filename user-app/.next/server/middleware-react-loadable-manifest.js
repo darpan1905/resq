@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"app\\\\page.tsx -> @/lib/emergency-api\":{\"id\":\"app\\\\page.tsx -> @/lib/emergency-api\",\"files\":[]}}"
