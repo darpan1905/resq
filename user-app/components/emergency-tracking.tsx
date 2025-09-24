@@ -25,11 +25,11 @@ export function EmergencyTracking({ emergency }: EmergencyTrackingProps) {
       if (updatedEmergency) {
         setCurrentEmergency(updatedEmergency)
         setCurrentStatus(updatedEmergency.status)
-        
+
         // Update assigned teams
         if (updatedEmergency.assignedTeams.length > 0) {
           const allTeams = emergencyService.getAllTeams()
-          const teams = allTeams.filter(team => 
+          const teams = allTeams.filter(team =>
             updatedEmergency.assignedTeams.includes(team.id)
           )
           setAssignedTeams(teams)
@@ -144,7 +144,7 @@ export function EmergencyTracking({ emergency }: EmergencyTrackingProps) {
                       {team.status.toUpperCase()}
                     </span>
                   </div>
-                  
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <p className="text-sm font-medium text-gray-700 mb-1">Estimated Arrival:</p>
@@ -171,10 +171,14 @@ export function EmergencyTracking({ emergency }: EmergencyTrackingProps) {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4">
-            <button className="flex items-center justify-center gap-2 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+            <button
+              onClick={() => (window.location.href = "tel:9518984481")}
+              className="flex items-center justify-center gap-2 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+            >
               <Phone className="h-5 w-5 text-blue-600" />
-              <span className="font-medium">Call 911</span>
+              <span className="font-medium">Call 112</span>
             </button>
+
             <button className="flex items-center justify-center gap-2 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
               <MapPin className="h-5 w-5 text-green-600" />
               <span className="font-medium">Share Location</span>
